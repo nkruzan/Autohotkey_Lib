@@ -4,6 +4,7 @@
 #Include DynamicObject.ahk
 #Include Dictionary.ahk
 #Include ShellHook.ahk
+#Include Script.ahk
 #Include Void.ahk
 #Include List.ahk
 #Include AutomationTarget_Window.ahk
@@ -16,6 +17,18 @@ class AutomationTarget_Application extends DynamicObject {
 	Instances := Dictionary()
 	ActiveInstance => this.GetActiveInstance()
 	LastInstance := ""
+	
+	start() => this.exe ? Run(this.exe) : Void()
+	close(){
+		for instance in this.Instances
+			instance.Close()
+	}
+	wait(){
+		while(this.Instances.Size == 0){
+			Script.Sleep(100)
+			this.GetRunningInstances()
+		}
+	}
 
 	__New(exe:=""){
 		super.__New()
@@ -23,7 +36,7 @@ class AutomationTarget_Application extends DynamicObject {
 			exe := "Autohotkey64.exe"
 		this.exe := exe
 		this.EnableShellHook()
-		this.GetRunningInstances()
+		;this.GetRunningInstances()
 	}
 
 	__Imports => [ShellHook]

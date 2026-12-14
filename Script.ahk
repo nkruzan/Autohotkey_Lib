@@ -17,5 +17,5 @@ class Script extends Object {
 	static ID := System.Hash.MD5.String(A_ScriptName)
 	static UUID := System.GenerateUUID()
 	static UNDEF := '__undefined__'
-
+	static Sleep(ms) => Sleep(ms)
 }

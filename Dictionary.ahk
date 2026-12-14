@@ -5,7 +5,9 @@
 
 class Dictionary extends Map {
 	static __NoResult := ""
-
+	
+	Size => this.Count
+	
 	__Set(Key,Value) => this[Key] := Value
 	__Get(Key) => this.has(key) ? this[key] : Dictionary.__NoResult
 
@@ -13,7 +15,6 @@ class Dictionary extends Map {
 	Add(Key,Value) => this[key] := Value
 	
 	Get(Key) => this.has(key) ? this[key] : Dictionary.__NoResult
-
 	haskey(key) => this.Has(key)
 	hasval(value,opt:=False) => this.contains(value,opt)
 	

@@ -38,6 +38,7 @@ MsgBox(
 	"SM_...:`t" System.Get("SM_CXICONSPACING") "`n`n"
 	"file:`t" Script.Globals["SettingsFile"] "`n`n"
 	"cfg4:`t" Config.Get("4") "`n`n"
+	"sess2:`t" Session.Get("SettingsFile") "`n`n"
 	"sess5:`t" Session.Get("5") "`n`n"
 	"uuid1:`t" System.GenerateUUID() "`n`n"
 	)
