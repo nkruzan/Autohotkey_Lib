@@ -24,30 +24,20 @@ class Window extends Object {
 	Exist(){
 			try return WinExist("ahk_id " this.hwnd)
 	}
-	Class{
-		get{
+	Class(){
 			try WinGetClass("ahk_id " this.hwnd)
-		}
 	}
-	ClientPos{
-		get{
+	ClientPos(){
 			try WinGetClientPos("ahk_id " this.hwnd)
-		}
 	}
-	ControlsClassNN{
-		get{
+	ControlsClassNN(){
 			try WinGetControls("ahk_id " this.hwnd)
-		}
 	}
-	ControlsHwnd{
-		get{
-			try WinGetControlsHwnd("ahk_id " this.hwnd)
-		}
+	ControlsHwnd(){
+			WinGetControlsHwnd(this.hwnd)
 	}
-	ControlGetFocus{
-		get{
+	ControlGetFocus(){
 			try ControlGetFocus("ahk_id " this.hwnd)
-		}
 	}
 	Enabled{
 		get => !(this.Style & 0x8000000)
@@ -62,15 +52,11 @@ class Window extends Object {
 		}
 	}
 	;Count => try WinGetCount("ahk_id " this.hwnd)
-	MinMax{
-		get{
+	MinMax(){
 			try WinGetControlsHwnd("ahk_id " this.hwnd)
-		}
 	}
-	PID{
-		get{
+	PID(){
 			try WinGetPID("ahk_id " this.hwnd)
-		}
 	}
 	Position{
 		get {
@@ -81,15 +67,11 @@ class Window extends Object {
 			try WinMove(value.x, value.y, value.w, value.h, "ahk_id " this.hwnd)
 		}
 	}
-	ProcessName{
-		get{
+	ProcessName(){
 			try WinGetProcessName("ahk_id " this.hwnd)
-		}
 	}
-	ProcessPath{
-		get{
+	ProcessPath(){
 			try WinGetProcessPath("ahk_id " this.hwnd)
-		}
 	}
 	Style{
 		get{
@@ -107,10 +89,8 @@ class Window extends Object {
 			try WinSetExStyle("ahk_id " value, this.hwnd)
 		}
 	}
-	Text{
-		get{
+	Text(){
 			try WinGetText("ahk_id " this.hwnd)
-		}
 	}
 	Title{
 		get{
