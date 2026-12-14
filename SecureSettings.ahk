@@ -5,7 +5,7 @@
 #Include IniFile.ahk
 #Include DynamicObject.ahk
 
-class SecureUserSettings extends DynamicObject {
+class SecureSettings extends DynamicObject {
 	file => "UserSettings.ini"
 	__Imports => [IniFile]
 	Get(Key) => this.Decrypt(this.Read(this.SectionName(),"s" this.KeyName(Key)))
