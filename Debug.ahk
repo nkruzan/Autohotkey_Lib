@@ -1,8 +1,6 @@
 #Requires AutoHotkey v2.0
 class Debug {
-    static Log(msg){
-        FileAppend(msg "`n", A_ScriptDir "\debug.log")
-    }
+    Log := Debug.Log()
     
     static ListMembers(target) {
         ; Determine if target is a Class or an Instance
@@ -50,5 +48,10 @@ class Debug {
         }
 
         return out
+    }
+    class Log extends List {
+        Add(msg){
+            this.push(msg)
+        }
     }
 }
