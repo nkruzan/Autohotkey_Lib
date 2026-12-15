@@ -4,6 +4,10 @@ F7::ExitApp
 
 #include ../Script.ahk
 #include ../AutomationTarget_Application.ahk
+class temp extends DynamicObject {
+    __Imports => [Window]
+}
+
 
 app := AutomationTarget_Application("notepad.exe")
 
@@ -11,12 +15,20 @@ app.start()
 
 app.wait()
 
-MsgBox(ListMembers(app))
+win := app.ActiveInstance
+
+win.RichEditD2DPT1.Send("Hello World!")
+
+;t := temp()
+
+
+;MsgBox(ListMembers(app))
 
 Script.Sleep(5000)
 
 app.close()
 
+Script.Exit()
 
 ListMembers(target) {
     ; Determine if target is a Class or an Instance
