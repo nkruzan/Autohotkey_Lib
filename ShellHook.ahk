@@ -9,13 +9,17 @@ class ShellHook extends Object {
 	nop(*){
 		return
 	}
+
 	EnableShellHook(){
 		this.hookFn := ObjBindMethod(this, "ShellMessage")
 		this.nopFn := ObjBindMethod(this, "nop")
 		DllCall("RegisterShellHookWindow", "UInt", A_ScriptHwnd)
 		this.hookMsg := DllCall("RegisterWindowMessage", "Str", "SHELLHOOK")
 		OnMessage(this.hookMsg, this.hookFn)
+		; Unregister the hook cleanly when the script exits
+		;OnExit((*) => DllCall("DeregisterShellHookWindow", "Ptr", A_ScriptHwnd))
 	}
+
 	DisableShellHook(){
 		if this.hookMsg
 			OnMessage(this.hookMsg, this.nopFn)

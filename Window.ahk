@@ -34,7 +34,7 @@ class Window extends Object {
 			try WinGetControls("ahk_id " this.hwnd)
 	}
 	ControlsHwnd(){
-			WinGetControlsHwnd(this.hwnd)
+			return WinGetControlsHwnd(this.hwnd)
 	}
 	ControlGetFocus(){
 			try ControlGetFocus("ahk_id " this.hwnd)

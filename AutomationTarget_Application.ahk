@@ -12,6 +12,8 @@
 
 
 class AutomationTarget_Application extends DynamicObject {
+	__Imports => [ShellHook]
+
 	exe := ""
 	ahk_exe => "ahk_exe " this.exe
 	Instances := Dictionary()
@@ -19,10 +21,12 @@ class AutomationTarget_Application extends DynamicObject {
 	LastInstance := ""
 	
 	start() => this.exe ? Run(this.exe) : Void()
+
 	close(){
-		for instance in this.Instances
+		for key,instance in this.Instances
 			instance.Close()
 	}
+
 	wait(){
 		while(this.Instances.Size == 0){
 			Script.Sleep(100)
@@ -36,14 +40,13 @@ class AutomationTarget_Application extends DynamicObject {
 			exe := "Autohotkey64.exe"
 		this.exe := exe
 		this.EnableShellHook()
-		;this.GetRunningInstances()
+		this.GetRunningInstances()
 	}
-
-	__Imports => [ShellHook]
 
 	GetActiveInstance(){
 		;TODO get active instance
-		this.LastInstance := this.ActiveInstance
+		;this.LastInstance := this.ActiveInstance
+		this.Instances.Get(WinActive(this.ahk_exe))
 	}
 
 	GetRunningInstances(){
@@ -52,6 +55,26 @@ class AutomationTarget_Application extends DynamicObject {
 				this.Instances[hwnd] := AutomationTarget_Window(hwnd)
 	}
 
-	ShellMessage(*) => Void() ; TODO - handle new and closed instances here
+	ShellMessage(wParam, lParam, msg, hwnd) {
+		HSHELL_WINDOWACTIVATED := 0x0004
+		HSHELL_RUDEAPPACTIVATED := 0x8004
+		; 0x8004 = HSHELL_RUDEAPPACTIVATED (e.g., fullscreen apps, taskbar, or certain system windows)
+		if (wParam = HSHELL_WINDOWACTIVATED || wParam = HSHELL_RUDEAPPACTIVATED) {
+			if (lParam = 0) {
+				ToolTip("All windows deactivated (Desktop / Taskbar focused)")
+				return
+			}
+
+			try {
+				winTitle := WinGetTitle("ahk_id " lParam)
+				winProc  := WinGetProcessName("ahk_id " lParam)
+				ToolTip("Activated: " winTitle "`nProcess: " winProc "`nHWND: " lParam)
+			} catch {
+				; Window may have closed immediately after activation
+				ToolTip("Activated HWND: " lParam " (Window no longer exists)")
+			}
+		}
+	}
+
 
 }
