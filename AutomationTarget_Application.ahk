@@ -1,7 +1,7 @@
 ;Author: Nicholas Kruzan [nickkruzan@gmail.com]12-5-26
 #Requires AutoHotkey v2.0
 
-#Include DynamicObject.ahk
+;#Include DynamicObject.ahk
 #Include Dictionary.ahk
 #Include ShellHook.ahk
 #Include Script.ahk
@@ -9,16 +9,15 @@
 #Include List.ahk
 #Include AutomationTarget_Window.ahk
 
-
-
 class AutomationTarget_Application extends DynamicObject {
 	__Imports => [ShellHook]
 
 	exe := ""
-	ahk_exe => "ahk_exe " this.exe
 	Instances := Dictionary()
-	ActiveInstance => this.GetActiveInstance()
 	LastInstance := ""
+	
+	ahk_exe => "ahk_exe " this.exe
+	ActiveInstance => this.GetActiveInstance()
 	
 	start() => this.exe ? Run(this.exe) : Void()
 
@@ -58,7 +57,6 @@ class AutomationTarget_Application extends DynamicObject {
 	ShellMessage(wParam, lParam, msg, hwnd) {
 		HSHELL_WINDOWACTIVATED := 0x0004
 		HSHELL_RUDEAPPACTIVATED := 0x8004
-		; 0x8004 = HSHELL_RUDEAPPACTIVATED (e.g., fullscreen apps, taskbar, or certain system windows)
 		if (wParam = HSHELL_WINDOWACTIVATED || wParam = HSHELL_RUDEAPPACTIVATED) {
 			if (lParam = 0) {
 				ToolTip("All windows deactivated (Desktop / Taskbar focused)")
